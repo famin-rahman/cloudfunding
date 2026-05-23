@@ -1,0 +1,43 @@
+{% extends "admin/adminindex.html" %}
+{% block body %}
+<body>
+  <table class="table table-bordered table-hover" bgcolor="#222">
+    <tr>
+      <th>Sno</th>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Address</th>
+        <th>User Details</th>
+        <th>Entry Date</th>
+      <th>Need Before Date</th>
+      <th>Purpose</th>
+      <th>Description</th>
+      <th>Photo</th>
+      <th>Action</th>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td height="169" width="50px">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.dateb }}</td>
+      <td>{{ i.amountb }}</td>
+      <td>&nbsp;{{ i.addressb }}</td>
+        <td>{{ i.name }}<br>{{ i.place }}<br>{{ i.email }}<br>{{ i.phone }}</td>
+<td>{{ i.date_entrya }}</td>
+      <td>&nbsp;{{ i.need_datea }}</td>
+      <td>&nbsp;{{ i.purposea }}<br>{{ i.amounts }}</td>
+      <td>&nbsp;{{ i.desc }}</td>
+    <td><img src="{{ i.filename1a }}"height="60px"width="60px">
+    <img src="{{ i.filename2a }}"height="60px"width="60px">
+    <img src="{{ i.filename3a }}"height="60px"width="60px"></td>
+      <td>
+        <form method="post" action="/myapp/refundbalance/{{ i.policyidb }}/">
+          {% csrf_token %}
+          <input type="submit" class="btn btn-success" value="Refund" />
+        </form>
+      </td>
+    </tr>
+      {% endfor %}
+  </table>
+
+</body>
+{% endblock %}

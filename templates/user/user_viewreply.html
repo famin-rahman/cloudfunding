@@ -1,0 +1,43 @@
+
+
+    {% extends "user/userindex.html" %}
+{% block body %}
+
+    <fieldset>
+<form action="/myapp/user_viewreply_post/" method="post">
+    {% csrf_token %}
+<table class="table table-bordered" border="1">  <tr>
+    <th width="75">From</th>
+    <td width="8"><label for="textfield2"></label>
+      <input type="date" name="fromdate"  /></td>
+    <th width="46">To</th>
+    <td width="17"><label for="textfield3"></label>
+      <input type="date" name="todate" id="textfield3" /></td>
+    <td width="20"><input type="submit" name="button"  class=" btn btn-info" id="button" value="Go" /></td>
+  </tr>
+</table>
+
+</form>
+<table class="table table-bordered" border="1">
+  <tr>
+    <th>Sno</th>
+    <th>Date</th>
+    <th>Complaint</th>
+    <th>Status</th>
+    <th>Reply</th>
+     </tr>
+    {% for i in data %}
+
+  <tr>
+  <td>{{ forloop.counter }}</td>
+  <td>{{ i.date }}</td>
+  <td>{{ i.complaint }}</td>
+  <td>{{ i.status }}</td>
+  <td>{{ i.reply }}</td>
+  </tr>
+ {% endfor %}
+  
+</table>
+    </fieldset>
+{% endblock %}
+

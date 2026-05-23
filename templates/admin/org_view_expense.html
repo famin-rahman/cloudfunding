@@ -1,0 +1,27 @@
+{% extends "admin/adminindex.html" %}
+{% block body %}
+<fieldset>
+<form id="form1" name="form1" method="post" action="/myapp/org_view_expense_get/">
+  <table class="table table-bordered table-hover">
+    <tr>
+        <th>Sno</th>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Purpose</th>
+<th></th>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td height="169">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.amount }}</td>
+      <td>&nbsp;{{ i.purpose }}</td>
+    <th><img src="{{ i.file }}"height="200px" width="200px"> </th>
+
+
+      </tr>
+      {% endfor %}
+  </table>
+</form>
+    </fieldset>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+    <div class="container">
+    <form id="form1" name="form1" method="post" action="">
+        <fieldset>
+
+<table class="table table-bordered">
+  <tr>
+    <td></td>
+    <th><h2><b>{{ data.organizationname }}</b></h2><br>
+        <img src="{{ data.logo }}" width="200" height="200">
+
+    </th>
+  </tr>
+
+  <tr>
+    <th>Type</th>
+    <td>{{ data.org_type }}</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>{{ data.description }}</td>
+  </tr>
+  <tr>
+    <th>Registration Number</th>
+    <td>{{ data.registration_number }}</td>
+  </tr>
+  <tr>
+    <th>Registration Certificate</th>
+    <td><a href="{{ data.registration_certificate }}" target="_blank">Download</a></td>
+  </tr>
+  <tr>
+    <th>Owner</th>
+    <td>{{ data.owner_name }}</td>
+  </tr>
+  <tr>
+    <th>Website</th>
+    <td>{% if data.website %}<a href="{{ data.website }}" target="_blank">{{ data.website }}</a>{% else %}-{% endif %}</td>
+  </tr>
+  <tr>
+    <th>Email</th>
+    <td>{{ data.email }}</td>
+  </tr>
+  <tr>
+    <th>Phone</th>
+    <td>{{ data.phone }}</td>
+  </tr>
+  <tr>
+    <th>Address</th>
+    <td>{{ data.address }}<br>{{ data.place}}<br>{{ data.district }}<br>{{ data.state }}<br>{{ data.pincode }}</td>
+  </tr>
+  <tr>
+    <th>ID Proof</th>
+    <td><a href="{{ data.id_proof }}" target="_blank">Download</a></td>
+  </tr>
+  <tr>
+    <th>Status</th>
+    <td>{{ data.status }}</td>
+  </tr>
+  <tr>
+    <th>Joined</th>
+    <td>{{ data.created_at }}</td>
+  </tr>
+  <tr><td></td>
+    <td>
+        <a class="btn btn-info"href="/myapp/organization_editprofile_get/">Edit</a>
+</td>
+  </tr>
+</table>
+                </fieldset>
+
+    </form>
+    </div>
+{% endblock %}

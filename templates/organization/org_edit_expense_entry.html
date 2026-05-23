@@ -1,0 +1,30 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+<form action="/myapp/org_edit_expense_entry_post/" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ data.id }}">
+<fieldset>
+<table class="table table-bordered">
+  <tr>
+    <th>Date</th>
+    <td>
+      <input type="date" name="date" class="form-control" id="textfield3" value="{{ data.date | date:'Y-m-d' }}" /></td>
+  </tr>
+  <tr>
+    <th>Amount</th>
+    <td>
+      <input type="text" name="amount" class="form-control" id="textfield2" value="{{ data.amount }}" /></td>
+  </tr>
+  <tr>
+    <th>Purpose</th>
+    <td>
+      <input type="text" name="purpose" class="form-control" id="textfield" value="{{ data.purpose }}" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" name="button" id="button" class=" btn btn-info" value="Update" /></td>
+  </tr>
+</table>
+</fieldset>
+</form>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Donation_Amount</th>
+        <th>Request_Date</th>
+        <th>Donation_Motive</th>
+        <th>Discription</th>
+        <th>Document1</th>
+        <th>Document2</th>
+        <th>Document3</th>
+        <th>Status</th>
+        <th>Organization_Id</th>
+
+    </tr>
+
+    {% for i in data %}
+    <tr>
+      <td height="169" width="50px">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.date_entrya }}</td>
+        <td>{{ i.Date}}<br>{{ i.Donation_Amount }}<br>{{ i.Donation_Motive }}<br>{{ i.Discription }}<br>{{ i.Document1 }}<br>{{ i.Document2 }}<br>{{i.Document3 }}<br>{{ i.Status }}<br>{{ i.Organization_Id }}</td>
+      <td>{{ i.amounts }}</td>
+      <td>&nbsp;{{ i.need_datea }}</td>
+      <td>&nbsp;{{ i.purposea }}</td>
+      <td>&nbsp;{{ i.desc }}</td>
+
+      {% endfor %}
+  </table>
+</form>
+
+</body>
+</html>

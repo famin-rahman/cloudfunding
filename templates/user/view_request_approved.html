@@ -1,0 +1,55 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table class="table table-bordered">
+    <tr>
+      <th>Sno</th>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Need Before</th>
+      <th>Details</th>
+      <th>Organization</th>
+      <th>Status</th>
+
+    </tr>
+      {% for i in data %}
+    <tr>
+     <tr>
+      <td height="169">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.data.date_entrya }}</td>
+      <td>Total    :{{ i.data.amounts }}   <br>
+          Recieved : {{ i.amnt }} <br>
+          Balance  : {{ i.balance }}
+
+      </td>
+      <td>&nbsp;{{ i.data.need_datea }}</td>
+      <td>Purpose: {{ i.data.purposea }} <br>
+     Description:{{ i.data.desc }} <br>
+          <br><img src="{{ i.data.filenamea }}"height="60px"width="60px"></td>
+     <td>
+         {{ i.organisation.name }} <br>
+         {{ i.organisation.place }} <br>
+         {{ i.organisation.email }} <br>
+         {{ i.organisation.phone }} <br>
+     </td>
+     <td>
+
+
+         <a class="btn btn-success" href="/myapp/user_add_donation/{{ i.data.policyida }}/{{ i.balance }}">Donate</a>
+
+
+
+     </td>   <td>
+
+
+        <td><a href="/myapp/user_view_expense_get/{{ i.id }}" class="btn btn-success">Expense</a></td>
+
+
+     </td>
+      </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

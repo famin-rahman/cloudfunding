@@ -1,0 +1,56 @@
+{% extends "admin/adminindex.html" %}
+{% block body %}
+
+<form action="/myapp/admin_viewuser_post/" method="post">
+    {% csrf_token %}
+<fieldset><legend>Users</legend>
+ <table class="pull-left">
+<tr>
+<td><input type="text"class="form-control" name="search" placeholder="Search by name" /></td><td> &nbsp;</td>
+    <td><input type="submit"class="btn btn-info" value="Search" /></td>
+</tr>
+
+
+ </table>
+<br><br>
+<table class="table table-bordered">
+
+  <tr>
+  <th>Sno</th>
+
+    <th colspan="2">Name</th>
+    <th>Dob</th>
+    <th>Gender</th>
+      <th>Address</th>
+    <th>ID Type</th>
+    <th>ID Number</th>
+    <th>Wallet</th>
+    <th>Status</th>
+    <th>Email</th>
+    <th>Phone</th>
+
+  </tr>
+
+    {% for i in data %}
+
+  <tr>
+ <td width="50px">&nbsp;{{ forloop.counter }}</td>
+
+    <td>&nbsp;{{ i.name }}</td><td><img src="{{ i.photo }}" width="100" height="100"></td>
+    <td>&nbsp;{{ i.dob }}</td>
+    <td>{{ i.gender }}&nbsp;</td>
+      <td>{{ i.housename }}<br>{{ i.place }}<br>{{ i.pincode }}<br>{{i.district}}<br> {{ i.state }}</td>
+    <td>{{ i.id_type }}&nbsp;</td>
+    <td>{{ i.id_number }}&nbsp;</td>
+    <td>{{ i.wallet_address }}&nbsp;</td>
+    <td>{{ i.status }}&nbsp;</td>
+    <td>{{ i.email }}&nbsp;</td>
+    <td>{{ i.phone }}&nbsp;</td>
+
+
+  </tr>
+    {% endfor %}
+</table>
+</fieldset>
+</form>
+{% endblock %}

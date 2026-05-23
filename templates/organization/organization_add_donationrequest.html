@@ -1,0 +1,56 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+<body>
+<fieldset>
+    <form action="/myapp/organization_add_donation_post/" method="post" enctype="multipart/form-data">
+<table class="table table-bordered">
+  <tr>{% csrf_token %}
+    <th>Donation Title</th>
+    <td><label for="textfield3"></label>
+      <input type="text" name="donationtitle" class="form-control" required id="textfield3" /></td>
+  </tr>
+  <tr>
+    <th>Desciption</th>
+    <td><label for="textfield2"></label>
+        <textarea name="discription" class="form-control" id="textfield2" required ></textarea></td>
+  </tr>
+  <tr>
+    <th>Donation Amount</th>
+    <td><label for="textfield"></label>
+      <input type="text" name="donationamount" class="form-control" id="textfield" required /></td>
+  </tr>
+    <tr>
+    <th>Request Date</th>
+    <td><label for="textfield"></label>
+      <input type="date" name="requestdate" class="form-control"id="textfield" required /></td>
+  </tr>
+    <tr>
+    <th>Document1</th>
+    <td><label for="textfield"></label>
+      <input type="file" name="document1" class="form-control"id="textfield" required />
+    </td>
+  </tr>
+     <tr>
+    <th>Document2</th>
+    <td><label for="textfield"></label>
+      <input type="file" name="document2" class="form-control"id="textfield" required />
+    </td>
+  </tr>
+     <tr>
+    <th>Document3</th>
+    <td><label for="textfield"></label>
+      <input type="file" name="document3" class="form-control"id="textfield" required />
+    </td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" class="btn btn-info" value="Request"> </td>
+  </tr>
+
+</table>
+</fieldset>
+</form>
+
+
+</body>
+{% endblock %}

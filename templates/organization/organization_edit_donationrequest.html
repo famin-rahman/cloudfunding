@@ -1,0 +1,35 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+<fieldset>
+<table width="200" border="1" cellpadding="0" cellspacing="0">
+
+  <tr>
+    <td>Title</td>
+    <td><input type="text" name="donationtitle"  value="{{ data.donation_motive }}" class="form-control" required id="textfield3" /> </td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td> <textarea name="description" class="form-control" id="textfield2" required >{{data.discription}}</textarea></td>
+  </tr>
+  <tr>
+    <td>Amount</td>
+    <td> <input type="text" name="donationamount" value="{{ data.donation_amount }}" class="form-control" id="textfield" required /></td>
+  </tr>
+  <tr>
+    <td>Request Date</td>
+    <td><input type="date" name="requestdate"  value="{{ data.request_date }}" class="form-control"id="textfield" required /></td>
+  </tr>
+    <tr>
+        <td> Documents</td>
+        <td><img src="{{ data.documents }}" height="200px" width="200px"><br>
+            <input type="file" name="documents"  class="form-control"id="textfield"  /></td>
+    </tr>
+    <tr>
+    <td><input type="submit" name="button" class="btn btn-info" id="button" value="Update" /></td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+</fieldset>
+</form>
+{% endblock %}
+</html>

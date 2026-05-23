@@ -1,0 +1,27 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+    <fieldset>
+<form method="post" action="/myapp/user_add_donation_post/">
+    {% csrf_token %}
+    <table class="table table-bordered ">
+        <input type="hidden" name="pid" value="{{ id }}">
+        <tr>
+            <td width="180px">Address</td>
+            <td><input name="add" type="text" class="form-control" required> </td>
+        </tr>
+        <tr>
+            <td width="180px">Private Key</td>
+            <td><input name="private" type="text" class="form-control" required> </td>
+        </tr>
+        <tr>
+        <td>Amount</td>
+        <td><input type="number" min="0.001" step="any" max="{{ balance }}" required name="amnt" class="form-control"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td ><input type="submit" value="pay" class="btn btn-success"></td>
+        </tr>
+    </table>
+</form>
+    </fieldset>
+{% endblock %}

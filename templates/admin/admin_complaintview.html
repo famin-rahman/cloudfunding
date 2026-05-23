@@ -1,0 +1,36 @@
+{% extends "admin/adminindex.html" %}
+{% block body %}
+
+<fieldset>
+    <form action="/myapp/admin_complaintview_post/" method="post">
+        {% csrf_token %}
+        <table class="pull-left">
+            <td>FROM&nbsp;</td>
+<td><input type="date" name="from" class="form-control"/></td><td>&nbsp;</td>
+            <td>TO&nbsp;</td><td><input type="date" class="form-control"name="to" /></td><td>&nbsp;</td>
+    <td><input type="submit" class="btn btn-info"value="search"> </td>
+            </table>
+    <br><br>
+<table class="table table-bordered">
+  <tr>
+    <th>s/no</th>
+    <th>Date</th>
+    <th>Username</th>
+    <th>Complaint</th>
+    <th>Reply</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td width="50px">{{ forloop.counter }}</td>
+    <td>{{ i.date }}</td>
+    <td>{{ i.USER.name }}</td>
+    <td>&nbsp;{{ i.complaint }}</td>
+{#      <td>{{ i.reply }}</td>#}
+    <td>{% if i.status == 'pending' %}<a class="btn btn-info" href="/myapp/Admin_sentreply_get/{{ i.id }}#ab">Send reply</a>{% else %}{{ i.reply }}{% endif %}</td>
+  </tr>
+    {% endfor %}
+</table>
+</form>
+</fieldset>
+{% endblock %}
+

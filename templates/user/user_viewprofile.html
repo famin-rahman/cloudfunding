@@ -1,0 +1,60 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+<fieldset>
+<center>
+    <div class="container">
+    <div class="col-6">
+        <table class="table table-bordered"width="200" border="1" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+    <th>
+        {{data.name}}<br><br>
+        <img src="{{ data.photo }}" width="200px" height="200px" > </th>
+  </tr>
+
+  <tr>
+    <th>Dob</th>
+    <td>{{ data.dob }}</td>
+  </tr>
+  <tr>
+    <th>Gender</th>
+    <td>{{ data.gender }}</td>
+  </tr>
+  <tr>
+    <th>Address</th>
+    <td>{{ data.housename }}<br>{{ data.place }}<br>{{ data.district }}<br>{{ data.state }}<br>{{ data.pincode }}</td>
+  </tr>
+  <tr>
+    <th>ID Type</th>
+    <td>{{ data.id_type }}</td>
+  </tr>
+  <tr>
+    <th>ID Number</th>
+    <td>{{ data.id_number }}</td>
+  </tr>
+  <tr>
+    <th>Wallet Address</th>
+    <td>{{ data.wallet_address }}</td>
+  </tr>
+  <tr>
+    <th>Status</th>
+    <td>{{ data.status }}</td>
+  </tr>
+  <tr>
+    <th>Email</th>
+    <td>{{ data.email }}</td>
+  </tr>
+  <tr>
+    <th>Phone</th>
+    <td>{{ data.phone }}</td>
+  </tr>
+    <tr><td></td>
+    <td><a href="/myapp/user_editprofile_get/" class="btn btn-info">Edit</a> </td></tr>
+</table>
+
+    </div>
+
+    </div>
+</center>
+</fieldset>
+{% endblock %}

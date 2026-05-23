@@ -1,0 +1,54 @@
+{% extends "user/userh.html" %}
+
+{% block a %}
+<div class="container" style="margin-top: 40px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Transaction History</h2>
+            <p>Review all donations you have made, including organization request details.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Request Title</th>
+                            <th>Request Amount</th>
+                            <th>Request Date</th>
+                            <th>Request Status</th>
+                            <th>Organization</th>
+                            <th>Organization Email</th>
+                            <th>Organization Phone</th>
+                            <th>Description</th>
+                            <th>Transaction Hash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if data %}
+                            {% for item in data %}
+                                <tr>
+                                    <td>{{ item.date }}</td>
+                                    <td>{{ item.amount }}</td>
+                                    <td>{{ item.request_title }}</td>
+                                    <td>{{ item.request_amount }}</td>
+                                    <td>{{ item.request_date }}</td>
+                                    <td>{{ item.request_status }}</td>
+                                    <td>{{ item.organization_name }}</td>
+                                    <td>{{ item.organization_email }}</td>
+                                    <td>{{ item.organization_phone }}</td>
+                                    <td>{{ item.request_description }}</td>
+                                    <td>{{ item.transaction_hash }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center">No transactions found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{#{% extends "user/userindex.html" %}#}
+{#{% block body %}#}
+<form action="/myapp/usersignup_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+<fieldset><legend>USER SIGN UP</legend>
+<table class="table table-bordered" >
+  <tr>
+    <td>Photo</td>
+    <td><label for="textfield"></label>
+      <input type="file" name="photo" id="textfield" /></td>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="name" id="textfield2" /></td>
+  </tr>
+  <tr>
+    <td>DOB</td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="dob" id="textfield3" /></td>
+  </tr>
+  <tr>
+    <td>Gender</td>
+    <td><p>Female
+      <input type="radio" name="radio" id="radio" value="Female" />
+    </p>
+      <p>Male
+        <input type="radio" name="radio" id="radio2" value="Male" />
+        <label for="radio2"></label>
+      </p></td>
+  </tr>
+  <tr>
+    <td>Email</td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="email" id="textfield4" /></td>
+  </tr>
+  <tr>
+    <td>Phone</td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="phone" id="textfield5" /></td>
+  </tr>
+  <tr>
+    <td>House name</td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="housename" id="textfield6" /></td>
+  </tr>
+  <tr>
+    <td><p>Place</p></td>
+    <td><label for="textfield7"></label>
+      <input type="text" name="place" id="textfield7" /></td>
+  </tr>
+  <tr>
+    <td>District</td>
+    <td><label for="textfield8"></label>
+      <input type="text" name="district" id="textfield8" /></td>
+  </tr>
+  <tr>
+    <td>State</td>
+    <td><label for="textfield9"></label>
+      <input type="text" name="state" id="textfield9" /></td>
+  </tr>
+  <tr>
+    <td>Pincode</td>
+    <td><label for="textfield10"></label>
+      <input type="text" name="pincode" id="textfield10" /></td>
+  </tr>
+  <tr>
+    <td>Password</td>
+    <td><label for="textfield11"></label>
+      <input type="text" name="password" id="textfield11" /></td>
+  </tr>
+  <tr>
+    <td>Confirm password</td>
+    <td><label for="textfield12"></label>
+      <input type="text" name="confirmpassword" id="textfield12" /></td>
+  </tr>
+  <tr>
+    <td><input type="submit" name="button" class="btn btn-info" id="button" value="Sign up" /></td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+</fieldset>
+</form>
+{#{% endblock %}#}

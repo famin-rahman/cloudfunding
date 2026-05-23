@@ -1,0 +1,48 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+<form action="/myapp/org_add_expense_entry_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ id }}">
+
+<fieldset>
+<table class="table table-bordered">
+
+<tr>
+    <th>Date</th>
+    <td>
+        <input type="date" name="date" class="form-control">
+    </td>
+</tr>
+
+<tr>
+    <th>Amount</th>
+    <td>
+        <input type="text" name="amount" class="form-control">
+    </td>
+</tr>
+
+<tr>
+    <th>Purpose</th>
+    <td>
+        <input type="text" name="purpose" class="form-control">
+    </td>
+</tr>
+
+<tr>
+    <th>File</th>
+    <td>
+        <input type="file" name="file" class="form-control">
+    </td>
+</tr>
+
+<tr>
+    <td></td>
+    <td>
+        <input type="submit" name="button" class="btn btn-info" value="Add">
+    </td>
+</tr>
+
+</table>
+</fieldset>
+</form>
+{% endblock %}

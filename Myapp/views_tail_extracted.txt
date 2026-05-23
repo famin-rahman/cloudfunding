@@ -1,0 +1,10 @@
+
+਍ഀ
+਍ഀ
+def admin_view_organization_wallets_get(request):਍ഀ
+    """Admin can view all organization wallet addresses"""਍ഀ
+    if request.session.get('lid', '') == "":਍ഀ
+        return HttpResponse('''<script>alert("You are Logout...");window.location='/myapp/login_get/'</script>''')਍ഀ
+    ਍ഀ
+    orgs = organization.objects.all().values('id', 'organizationname', 'email', 'wallet_address', 'status')਍ഀ
+    return render(request, "admin/admin_view_organization_wallets.html", {'organizations': orgs})਍ഀ

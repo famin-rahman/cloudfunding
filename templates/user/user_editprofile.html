@@ -1,0 +1,102 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+
+<fieldset>
+<form action="/myapp/user_editprofile_post/" method="post" enctype="multipart/form-data">
+<table class="table table-bordered">
+{% csrf_token %}
+  <tr>
+    <td>Photo</td>
+    <td><img src="{{  data.photo  }}" height="100px" width="100px" ><br><label for="textfield"></label>
+      <input type="file" name="photo" id="textfield" /></td>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="name" value="{{ data.name }}" id="textfield2" /></td>
+  </tr>
+  <tr>
+    <td>Dob</td>
+    <td><label for="textfield3"></label>
+      <input type="date" name="dob" value="{{ data.dob }}" id="textfield3" /></td>
+  </tr>
+  <tr>
+    <td>Gender</td>
+    <td><p>Female
+      <input type="radio" {% if data.gender == 'Female' %}checked{% endif %} name="radio" id="radio" value="Female" />
+    </p>
+      <p>Male
+        <input type="radio" {% if data.gender == 'Male' %}checked{% endif %} name="radio" id="radio2" value="Male" />
+      </p>
+      <p>Other
+        <input type="radio" {% if data.gender == 'Other' %}checked{% endif %} name="radio" id="radio3" value="Other" />
+      </p></td>
+  </tr>
+  <tr>
+    <td>Email</td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="email"  value="{{ data.email }}" id="textfield4" /></td>
+  </tr>
+  <tr>
+    <td>Phone</td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="phone"  value="{{ data.phone }}" id="textfield5" /></td>
+  </tr>
+  <tr>
+    <td>House name</td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="housename"  value="{{ data.housename }}" id="textfield6" /></td>
+  </tr>
+  <tr>
+    <td><p>Place</p></td>
+    <td><label for="textfield7"></label>
+      <input type="text" name="place" value="{{ data.place  }}" id="textfield7" /></td>
+  </tr>
+  <tr>
+    <td>District</td>
+    <td><label for="textfield8"></label>
+      <input type="text" name="district"  value="{{ data.district  }}"  id="textfield8" /></td>
+  </tr>
+  <tr>
+    <td>State</td>
+    <td><label for="textfield9"></label>
+      <input type="text" name="state"   value="{{ data.state  }}" id="textfield9" /></td>
+  </tr>
+  <tr>
+    <td>Pincode</td>
+    <td><label for="textfield10"></label>
+      <input type="text" name="pincode"  value="{{ data.pincode}}"  id="textfield10" /></td>
+  </tr>
+  <tr>
+    <td>ID Type</td>
+    <td>
+      <select name="id_type" required="">
+        <option value="Aadhaar" {% if data.id_type == 'Aadhaar' %}selected{% endif %}>Aadhaar</option>
+        <option value="PAN" {% if data.id_type == 'PAN' %}selected{% endif %}>PAN</option>
+        <option value="Passport" {% if data.id_type == 'Passport' %}selected{% endif %}>Passport</option>
+        <option value="Driving License" {% if data.id_type == 'Driving License' %}selected{% endif %}>Driving License</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>ID Number</td>
+    <td><input type="text" name="id_number" value="{{ data.id_number }}" /></td>
+  </tr>
+  <tr>
+    <td>ID Proof</td>
+    <td><img src="{{ data.id_proof }}" height="100px" width="100px" /><br>
+      <input type="file" name="id_proof" /></td>
+  </tr>
+  <tr>
+    <td>Wallet Address</td>
+    <td><input type="text" name="wallet_address" value="{{ data.wallet_address }}" /></td>
+  </tr>
+  <tr>
+    <td><input type="submit" name="button" class="btn btn-info" id="button" value="Update" /></td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+</form>
+</fieldset>
+{% endblock %}
+

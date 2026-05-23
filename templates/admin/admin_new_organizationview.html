@@ -1,0 +1,55 @@
+{% extends "admin/adminindex.html" %}
+{% block body %}
+
+<form action="/myapp/admin_new_organizationview_post/" method="post">
+    {% csrf_token %}
+{#<fieldset><legend>Admin </legend>#}
+
+ <table class="pull-left">
+<tr>
+<td><input type="text"class="form-control" placeholder="Search by name" name="search" /></td>
+<td><input type="submit" class="btn btn-info" value="Search" /></td>
+     </tr>
+
+
+ </table>
+<br><br>
+
+<table class="table table-bordered">
+  <tr>
+    <th>Sno</th>
+    <th>Logo</th>
+    <th>Organization Name</th>
+    <th>Type</th>
+    <th>Owner</th>
+    <th>Contact</th>
+    <th>Address</th>
+    <th>Status</th>
+    <th>&nbsp;</th>
+    <th>&nbsp;</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td width="50px">{{ forloop.counter }}</td>
+    <td><img src="{{ i.logo }}" width="120" height="120" ></td>
+    <td>{{ i.organizationname }}<br><small>{{ i.description }}</small></td>
+    <td>{{ i.org_type }}</td>
+    <td>{{ i.owner_name }}</td>
+    <td>{{ i.email }}<br>{{ i.phone }}<br>{% if i.website %}<a href="{{ i.website }}" target="_blank">Website</a>{% endif %}</td>
+    <td>{{ i.address }}<br>{{ i.place }}<br>{{ i.district }}<br>{{ i.state }}<br>{{ i.pincode }}</td>
+    <td>{{ i.status }}</td>
+    <td><a class="btn btn-info" href="/myapp/approve_organization/{{ i.LOGIN.id }}">Approve</a></td>
+    <td><a class="btn btn-danger" href="/myapp/reject_organization/{{ i.LOGIN.id }}">Reject</a></td>
+  </tr>
+  <tr>
+    <td colspan="10">
+      Registration No: {{ i.registration_number }} | 
+      <a href="{{ i.registration_certificate }}" target="_blank">Certificate</a> | 
+      ID Proof: <a href="{{ i.id_proof }}" target="_blank">View</a>
+    </td>
+  </tr>
+    {% endfor %}
+</table>
+</fieldset>
+</form>
+{% endblock %}

@@ -1,0 +1,106 @@
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<html>	
+<head>
+<title>organization signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+ <meta name="keywords" content="Queer Signup form a Flat Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<link href="/static/usersignup/web/css/style.css" rel='stylesheet' type='text/css' />
+<!--webfonts-->
+<link href="//fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800,900" rel="stylesheet">
+<!--//webfonts-->
+
+</head>
+<body>
+<fieldset>
+ <h1>Organization Signup Form</h1>
+   
+ <div class="w3_frm">
+ <!---728x90---> 
+  <form action="/myapp/organizationsignup_post/" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+			<h3>Signup Form</h3>
+			<div class="field-w3-agile-grid leftf">	
+				<input type="file" name="logo" placeholder="Logo" required="" />
+			</div>
+			<div class="field-w3-agile-grid leftf">
+    <input type="text" name="organization" placeholder="Organization name" required="" />
+         </div>
+			<div class="field-w3-agile-grid leftf">
+				<select name="org_type" required="">
+					<option value="">Select Organization Type</option>
+					<option value="NGO">NGO</option>
+					<option value="Trust">Trust</option>
+					<option value="Society">Society</option>
+					<option value="Foundation">Foundation</option>
+				</select>
+			</div>
+      <div class="field-w3-agile-grid leftf">
+          <textarea name="description" placeholder="Organization description" required=""></textarea>
+      </div>
+      <div class="field-w3-agile-grid leftf">
+          <input type="text" name="registration_number" placeholder="Registration Number" required="" />
+      </div>
+      <div class="field-w3-agile-grid leftf"> 
+          <input type="file" name="registration_certificate" placeholder="Registration Certificate" required="" />
+      </div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="text" name="owner_name" placeholder="Owner / Contact Person Name" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf"> 
+          <input type="file" name="id_proof" placeholder="Owner ID Proof" required="" />
+      </div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="email" name="email" placeholder="Email" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf"> 
+			<input type="text" name="phone" placeholder="PhoneNumber" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="url" name="website" placeholder="Website (optional)" />
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<textarea name="address" placeholder="Address" required=""></textarea>
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="text" name="place" placeholder="Place" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="text" name="district" placeholder="District" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="text" name="state" placeholder="State" required="" />
+		</div>
+      <div class="field-w3-agile-grid leftf">
+			<input type="text" name="pincode" placeholder="Pincode" required="" />
+		</div>
+			<div class="field-w3-agile-grid rightf">
+				<input type="password" name="password" placeholder="Password" required="" />
+			</div>
+			<div class="field-w3-agile-grid rightf">
+				<input type="password" name="confirmpassword" placeholder="Confirm Password" required="" />
+			</div>
+            <div class="field-w3-agile-grid rem">
+                <input type="checkbox" value="" required="">
+                <label for="brand"><span></span>I Accept the Terms and Conditions</label>
+            </div>
+            <input type="submit" value="SIGNUP">
+        </form>
+    </div>
+ 		<!--copyright-->
+	<div class="copy-wthree">
+		<p>© 2018 Queer Signup Form . All Rights Reserved | Design by
+			<a href="http://w3layouts.com/" target="_blank">W3layouts</a>
+		</p>
+	</div>
+	<!--//copyright-->
+
+</fieldset>
+</body>
+</html>

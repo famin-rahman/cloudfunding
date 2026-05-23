@@ -1,0 +1,136 @@
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<html>	
+<head>
+<title>crowd funding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+ <meta name="keywords" content="Queer Signup form a Flat Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<link href="/static/usersignup/web/css/style.css" rel='stylesheet' type='text/css' />
+<!--webfonts-->
+<link href="//fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800,900" rel="stylesheet">
+<!--//webfonts-->
+
+</head>
+<body>
+ <h1>User Signup Form</h1>
+   
+ <div class="w3_frm">
+ <!---728x90---> 
+  <form action="/myapp/usersignup_post/" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+			<h3>Signup Form</h3>
+			<div class="field-w3-agile-grid leftf">	
+				<input type="text" name="name" placeholder="UserName" required="" />
+			</div>
+			<div class="field-w3-agile-grid leftf">
+    <input type="date" name="dob" placeholder="Dob" required="" />
+         </div>
+			<!---728x90---> 
+
+			<div class="w3l_gen">
+			<h5>Gender :</h5>
+			<div class="w3_ml">
+			<!---728x90---> 
+			<input type="radio" name="radio" value="Male">
+				<label for="brand"><span></span>Male</label>
+			</div>
+			
+			<div class="w3_fl">
+			<input type="radio" name="radio" value="Female">
+				<label for="brand"><span></span>Female</label>
+			</div>
+			<div class="w3_fl">
+			<input type="radio" name="radio" value="Other">
+				<label for="brand"><span></span>Other</label>
+			</div>
+			</div>
+				<div class="field-w3-agile-grid leftf">
+				<input type="email" name="email" placeholder="Email" required="" />
+			</div>
+			
+			<div class="field-w3-agile-grid leftf">	
+				<input type="text" name="phone" placeholder="PhoneNumber" required="" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="housename" placeholder="Housename" required="" />
+			</div>
+
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="place" placeholder="place" required="" />
+			</div>
+
+
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="district" placeholder="District" required="" />
+			</div>
+
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="state" placeholder="state" required="" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="pincode" placeholder="pincode" required="" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<select name="id_type" required="">
+					<option value="">Select ID type</option>
+					<option value="Aadhaar">Aadhaar</option>
+					<option value="PAN">PAN</option>
+					<option value="Passport">Passport</option>
+					<option value="Driving License">Driving License</option>
+				</select>
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="id_number" placeholder="ID Number" required="" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="file" name="id_proof" placeholder="ID Proof" required="" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="text" name="wallet_address" placeholder="Wallet Address" />
+			</div>
+      <div class="field-w3-agile-grid leftf">
+				<input type="file" name="photo" placeholder="photo" required="" />
+			</div>
+			<div class="field-w3-agile-grid rightf">
+				<input type="password" name="password" placeholder="PassWord" required="" />
+			</div>
+			<div class="field-w3-agile-grid rightf">
+				<input type="password" name="confirmpassword" placeholder="Confirm PassWord" required="" />
+			</div>
+			<div class="field-w3-agile-grid rem">
+			<input type="checkbox" value="">
+				<label for="brand"><span></span>I Accept to the Terms and Conditions</label>
+			</div>
+			
+			<input type="submit" value="SIGNUP">
+		</form>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(e){
+	var email = document.querySelector('input[name="email"]').value;
+	var re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+	if(!re.test(email)){
+		e.preventDefault();
+		alert('Please enter a valid email address');
+		return false;
+	}
+});
+</script>
+
+	
+	</div>
+ 		<!--copyright-->
+	<div class="copy-wthree">
+		<p>© 2018 Queer Signup Form . All Rights Reserved | Design by
+			<a href="http://w3layouts.com/" target="_blank">W3layouts</a>
+		</p>
+	</div>
+	<!--//copyright-->
+</body>
+</html>

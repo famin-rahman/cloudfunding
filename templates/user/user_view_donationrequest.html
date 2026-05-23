@@ -1,0 +1,53 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+
+<fieldset>
+ <table class="pull-left">
+<tr>
+<td><input type="text"class="form-control"  placeholder="Search By Name" name="search" /></td><td>&nbsp;</td>
+<td><input type="submit"class="btn btn-info" value="search" /></td>
+     </tr>
+
+
+ </table>
+<br><br>
+<table class="table table-bordered" border="1">
+
+  <tr>
+      <th>Sno</th>
+      <th>Date </th>
+      <th>Organization Name</th>
+      <th>Purpose</th>
+      <th>Need Date</th>
+      <th>Address</th>
+      <th>Amount</th>
+      <th></th>
+      <th></th>
+       </tr>
+
+    {% for i in data %}
+
+  <tr>
+ <td>&nbsp;{{ forloop.counter }}</td>
+
+      <td>{{ i.data.date_entrya }}</td>
+      <td>&nbsp;{{i.organizationname }}<br><img src="{{ i.logo }}"height="80px" width="80px"> </td>
+      <td>{{ i.data.purposea }}</td>
+      <td>{{ i.data.need_datea }}</td>
+
+       <td>{{ i.address }}<br>{{ i.place }}<br>District: {{ i.district }}<br>{{ i.state }}<br>{{ i.pincode }}<br>{{ i.email }}<br>{{ i.phone }}</td>
+       <td>
+           Total    :{{ i.data.amounts}}<br>
+           Recieved :{{ i.amnt }}<br>
+           Balance  :{{ i.balance }}</td>
+
+    <td><a class="btn btn-info"href="/myapp/user_donate_get/{{ i.policyida }}/{{ i.balance }}">Donate</a></td>
+        <td><a href="/myapp/user_view_expense_get/{{ i.policyida }}" class="btn btn-success">Expense</a></td>
+
+  </tr>
+    {% endfor %}
+</table>
+
+</form>
+    </fieldset>
+{% endblock %}

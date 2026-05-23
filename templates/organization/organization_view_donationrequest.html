@@ -1,0 +1,33 @@
+{% extends "organization/orgindex.html" %}
+{% block body %}
+<fieldset>
+<form id="form1" name="form1" method="post" action="">
+  <table class="table table-bordered table-hover">
+    <tr>
+      <th>Sno</th>
+      <th>Date Entry</th>
+      <th>Amount</th>
+      <th>Need Before Date</th>
+      <th>Purpose</th>
+      <th>Description</th>
+      <th>Photo</th>
+
+    </tr>
+      {% for i in data %}
+    <tr>
+     <tr>
+      <td height="169">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.date_entrya }}</td>
+      <td>{{ i.amounts }}</td>
+      <td>&nbsp;{{ i.need_datea }}</td>
+      <td>&nbsp;{{ i.purposea }}</td>
+      <td>&nbsp;{{ i.desc }}</td>
+    <td><img src="{{ i.filename1a }}"height="60px"width="60px">
+    <img src="{{ i.filename2a }}"height="60px"width="60px">
+    <img src="{{ i.filename3a }}"height="60px"width="60px"></td>
+      </tr>
+      {% endfor %}
+  </table>
+</form>
+</fieldset>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "user/userindex.html" %}
+{% block body %}
+
+<form id="form1" name="form1" method="post" action="/myapp/org_viewcharitypost/">
+{#  <table class="pull-left">#}
+{#      {% csrf_token %}#}
+{#    <tr>#}
+{#      <td>From </td>#}
+{#      <td>#}
+{#      <input type="date" required name="from" id="textfield" class="form-control"/></td>#}
+{#      <td>To</td>#}
+{#      <td>#}
+{#      <input type="date" required name="to" id="textfield2" class="form-control"/></td>#}
+{#      <td><input type="submit" name="button" id="button" value="Search" class="btn btn-success"/></td>#}
+{#    </tr>#}
+{#  </table>#}
+    <table class="table table-bordered">
+    <tr>
+      <th>sl no.</th>
+        <th>Date</th>
+      <th>Amount </th>
+{#        <th>User</th>#}
+
+    </tr>
+
+        {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td> {{ i.date }}</td>
+        <td>{{ i.amount }}</td>
+{#        <td>Refundamount:{{ i.Amount }}</td>#}
+{#      <td width="50px"><a href="{{ i.c.document_upload }}" download="" class="btn btn-warning">Download</a></td>#}
+{#        <td></td>#}
+{#      <td width="50px"><a href="/myapp/User_payment/{{ i.c.id }}/{{ i.balance }}" class="btn btn-success">payment</a></td>#}
+{#      <td><a href="../url">Reject</a></td>#}
+    </tr>
+        {% endfor %}
+  </table>
+  <label for="textfield"></label>
+
+</form>
+{% endblock %}
